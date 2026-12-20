@@ -1,0 +1,5 @@
+#!/bin/sh
+root=$(CDPATH= cd "$(dirname "$0")" && pwd) || exit 1
+unset PYTHONHOME PYTHONPATH SHOTATLAS_DATA
+export PYTHONNOUSERSITE=1
+exec "$root/runtime/py/bin/python3" "$root/cli.py" "$@"

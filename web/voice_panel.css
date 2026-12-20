@@ -1,0 +1,71 @@
+/* Inherit the editor's palette, typography, focus, button and dialog rules. */
+:is(:where(#st) #stDialog,#modal.script-voice) .vt{display:flex;flex-direction:column;min-height:0;overflow:hidden;color:inherit}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt :is(.shead,.sfoot){flex:none;flex-wrap:wrap}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .sdcontent{overscroll-behavior:contain;padding-block:15px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt :is(.vtRow,.vtTop,.vtTabs,.vtAgree){display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt :is(.vtRow,.vtTop) label{display:inline-flex;align-items:center;gap:6px;color:var(--smute);min-width:0;max-width:100%;white-space:nowrap}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtTabs{gap:2px;background:#121419;padding:2px;border-radius:var(--r)}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtTabs button[aria-pressed=true]{background:#224742;color:#88f1df}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt button:disabled{color:#9299a6;cursor:not-allowed;opacity:.78}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .shint{margin:10px 0 3px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .swarn{margin:10px 0 5px;line-height:1.6}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtLine{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtRow b{color:var(--st);font-size:11px;font-weight:600}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtProfile{width:min(167px,51vw);text-overflow:ellipsis}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtSpeed{width:76px;cursor:pointer}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt output{width:37px;color:var(--vt-ink,#e4e8ef)}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt :is(textarea,.vtID){display:block;margin-top:8px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt textarea{min-height:63px;max-height:30vh;line-height:1.6}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtText>.vtRow{justify-content:space-between;padding-top:8px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtAppend{color:#88f1df;background:#223c3c}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtClone .vtRow{padding-block:5px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtRow input[type=number]{width:73px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtAgree{margin-top:13px;cursor:pointer;color:var(--vt-ink,#eceef4);flex-wrap:wrap}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtAgree input{width:16px;height:16px;min-height:16px;flex:none;accent-color:var(--st)}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtStatus{overflow-wrap:anywhere;line-height:1.5;color:var(--vt-ink,#cad3dc);min-width:min(160px,100%)}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtStatus.vtError{color:var(--vt-error,#ffb39c)}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtPreview{padding-top:12px;margin-top:12px;border-top:1px solid var(--edge)}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt audio[controls]{flex:1;min-width:min(240px,100%);height:36px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtSummary p{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;line-height:1.65;margin-block:9px}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtDestination{overflow-wrap:anywhere}
+:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtStatus{-webkit-user-select:text;user-select:text}
+@media (max-width:720px){:is(:where(#st) #stDialog,#modal.script-voice) .vt .vtTop .sgrow{display:none}:is(:where(#st) #stDialog,#modal.script-voice) .vt #vtStatus{min-width:100%}}
+@media (prefers-reduced-motion:no-preference){:is(:where(#st) #stDialog,#modal.script-voice) .vt button{transition:color .14s ease-out,background-color .14s ease-out,transform .12s ease-out}}
+
+/* The 口播配镜 host uses the library's theme and shared, focus-trapping dialog. */
+#modal.script-voice{width:min(720px,94vw);overflow:hidden;--vt-ink:var(--text);--edge:var(--border);
+  --st:var(--accent);--smute:var(--muted);--r:7px;font-size:13px}
+#modal.script-voice #pop{padding:0}
+#modal.script-voice .vt{max-height:calc(86dvh - 3px)}
+#modal.script-voice .shead,#modal.script-voice .sfoot{display:flex;gap:8px;align-items:center;padding:12px 18px}
+#modal.script-voice .shead{border-bottom:1px solid var(--border);font-size:16px}
+#modal.script-voice .sfoot{border-top:1px solid var(--border)}
+#modal.script-voice .sgrow{flex:1;min-width:0}
+#modal.script-voice .sdcontent{min-height:0;overflow:auto;padding-inline:18px}
+#modal.script-voice .sfield{display:grid;gap:6px;margin-top:10px}
+#modal.script-voice :is(input:not([type=range],[type=checkbox]),textarea,select){
+  font:inherit;color:var(--text);background:var(--glass-soft);padding:6px 8px;
+  border-radius:8px;border:1px solid var(--border);min-width:0;max-width:100%}
+#modal.script-voice textarea{width:100%;line-height:1.55}
+#modal.script-voice :is(input,textarea,select):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#modal.script-voice :is(input[type=checkbox],input[type=range]){accent-color:var(--accent)}
+#modal.script-voice :is(button,select){font-size:12px;min-height:30px;max-width:100%;padding-inline:10px}
+#modal.script-voice #vtGo{background:#ff995b;color:#17191d;font-weight:650}
+#modal.script-voice .vt #vtInsert:not([hidden])+#vtGo{background:var(--glass-soft);color:var(--text)}
+#modal.script-voice #vtInsert{background:#ff995b;color:#17191d;font-weight:650}
+#modal.script-voice .swarn{color:var(--vt-error,#ffbe9f)}
+#modal.script-voice #vtSummary{overflow-wrap:anywhere}
+#modal.script-voice #vtSyncLabel{margin-top:12px}
+#modal.script-voice #vtStatus{font-size:12px}
+[data-theme=fresh] #modal.script-voice{--st:#b33d0e;--vt-error:#a3320a}
+[data-theme=fresh] #modal.script-voice .vt .vtTabs{background:#e5eaf0}
+[data-theme=fresh] #modal.script-voice .vt .vtTabs button[aria-pressed=true],
+[data-theme=fresh] #modal.script-voice .vt #vtAppend{color:#8e2f0a;background:#ffe4d5}
+[data-theme=fresh] .draft [data-act=scriptVoice]{background:#ffeadb;color:#942f08;border-color:#f1bc9f}
+
+:is(#stDialog,#modal.script-voice) #vtKeyManager{margin:12px 0 4px;padding:9px 0;border-block:1px solid var(--edge);font-size:12px}
+:is(#stDialog,#modal.script-voice) #vtKeyState{white-space:normal;line-height:1.6;flex:1 1 180px}
+:is(#stDialog,#modal.script-voice) #vtSaveKey{background:#ff995b;color:#17191d;font-weight:620}
+:is(#stDialog,#modal.script-voice) #vtRemoveKey{border:1px solid var(--edge)}
+:is(#stDialog,#modal.script-voice) #vtKeyNote{display:block;margin-top:10px;white-space:normal;line-height:1.55}
+:is(#stDialog,#modal.script-voice) .vt [hidden]{display:none!important}

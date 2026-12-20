@@ -1,0 +1,7 @@
+/* Match the media bin's actual footage and the timeline's selection color. */
+#st .stLooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(89px,1fr));gap:5px;overflow:auto;align-content:start;min-height:0;margin:8px}
+#st .stLooks button[data-s]{display:flex;flex-direction:column;align-items:stretch;justify-content:center;background:var(--cap);white-space:normal;padding:4px;gap:4px;min-height:30px}
+#st .stLooks canvas{width:100%;height:auto;aspect-ratio:11 / 6;border-radius:3px}
+#st .stLooks button[aria-pressed=true]{border-color:var(--st);color:#a2f6ef;background:#243f3d}
+#st .stLooks button[data-s]:hover{background:#39424b}
+#st .stLooks+.shint{flex-shrink:0}

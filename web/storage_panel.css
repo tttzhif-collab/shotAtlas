@@ -1,0 +1,60 @@
+#pop .storage-link{width:100%;display:flex;justify-content:flex-start;text-align:left;gap:12px;margin-bottom:14px;padding:10px 12px;background:var(--glass-soft);border-color:var(--border);color:var(--text)}
+#pop .storage-link:hover{background:var(--glass-hover);border-color:var(--accent-line)}
+#pop .storage-link>svg{color:var(--accent);width:20px;height:20px}
+#pop .storage-link>span:last-child{margin-left:auto;font-size:22px;color:var(--muted)}
+#pop .storage-link small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+#modal.storage-panel{width:min(790px,94vw);max-height:91dvh;background:#191c24;color:var(--text);border-radius:16px;overscroll-behavior:contain;scrollbar-gutter:stable;--sm-ink:#ffab79;--sm-edge:var(--border)}
+[data-theme=fresh] #modal.storage-panel{background:#fcfcfd;--sm-ink:#ab390d}
+#modal.storage-panel #pop{padding:20px 24px 16px}
+#modal.storage-panel #pop>.row{margin-bottom:16px;justify-content:space-between}
+#smRoot{font:13px/1.5 var(--sans);font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text;color:var(--text)}
+#smRoot [hidden]{display:none!important}
+#smRoot b,#smRoot legend{font-weight:600}
+#smRoot small{display:block;color:var(--muted);font-size:12px;line-height:1.55}
+#smRoot button{border-radius:8px;min-width:78px;font-size:12px;min-height:31px;box-shadow:none}
+#smRoot button:disabled{cursor:default;opacity:1;color:var(--muted);background:transparent;border-color:var(--border-soft)}
+#smRoot button:not(:disabled):focus-visible,#smRoot input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#smRoot .sm-overview{display:grid;grid-template-columns:repeat(3,1fr)}
+#smRoot .sm-overview>div+div{border-left:1px solid var(--border);padding-left:24px}
+#smRoot strong{display:block;font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:600;letter-spacing:-.02em;margin-block:3px}
+#smStorage{margin:18px 0 14px}
+#smRoot .sm-meter{height:12px;display:flex;gap:2px;border-radius:4px;background:var(--glass-soft);overflow:hidden}
+#smRoot .sm-meter>i{flex-basis:0}
+.sm-models{background:#f4773c}.sm-runtime{background:#e6ae52}.sm-cache{background:#4988d3}.sm-bench{background:#7a70cb}.sm-deliveries{background:#31998c}.sm-data{background:#8994a7}.sm-app{background:#b95d84}
+#smRoot ul{padding:0;margin:10px 0 0;list-style:none}
+#smRoot .sm-legend{display:flex;gap:6px 18px;flex-wrap:wrap}
+#smRoot .sm-legend li{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+#smRoot .sm-legend b{font-weight:500;color:var(--text)}
+#smRoot .sm-legend i{height:8px;width:8px;border-radius:2px}
+#smRoot :is(.sm-line,.sm-footer,.sm-actions){display:flex;align-items:center;gap:10px;justify-content:space-between}
+#smRoot .sm-line{padding:11px 0}
+#smRoot .sm-line small{margin-top:3px}
+#smRoot .sm-model,#smRoot .sm-clean,#smReview{border-top:1px solid var(--sm-edge)}
+#smRoot .sm-model{border-bottom:1px solid var(--sm-edge)}
+#smRoot .sm-model b{overflow-wrap:anywhere}
+#smPolicy{border:0;margin:14px 0;padding:0;min-width:0}
+#smPolicy legend{padding:0;margin:0}
+#smRoot #smPolicy .sm-line{flex-wrap:wrap;padding:8px 0}
+#smPolicy label{display:flex;gap:7px;align-items:center;white-space:nowrap}
+#smRoot #smPolicy input[type=number]{width:66px;padding:5px 6px;border:1px solid var(--sm-edge);border-radius:6px;background:var(--glass-soft);color:var(--text);font:inherit;text-align:center}
+#smRoot #smPolicy input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--sm-ink)}
+#smRoot #smSave{background:#ff985f;color:#211810;border-color:transparent}
+#smRoot #smSave:hover{background:#ffaa79}
+#smRoot .sm-clean>div+div{border-top:1px solid var(--border-soft)}
+#smRoot .sm-footer{padding-top:12px;border-top:1px solid var(--sm-edge)}
+#smRoot .sm-footer small{text-align:center}
+#smRoot #smReview{padding:12px 0}
+#smRoot #smReview ul{margin-bottom:10px}
+#smReview li{display:grid;grid-template-columns:1fr 62px 100px;padding:4px 0}
+#smReview li b{text-align:right}
+#smRoot .sm-actions{justify-content:flex-end;margin-top:8px}
+#smRoot #smMessage:not(:empty){padding:7px 0 12px;color:var(--sm-ink)}
+@media(max-width:680px){
+ #modal.storage-panel #pop{padding:16px}
+ #smRoot .sm-overview>div+div{padding-left:10px}
+ #smRoot .sm-overview{gap:5px}
+ #smRoot .sm-footer{flex-wrap:wrap}
+ #smRoot .sm-footer small{order:3;width:100%}
+ #smRoot .sm-line{flex-wrap:wrap}
+ #smRoot strong{font-size:17px}
+}

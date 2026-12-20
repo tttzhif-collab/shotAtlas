@@ -1,0 +1,23 @@
+#st .sat-check{display:inline-flex;align-items:center;gap:8px;min-height:30px;cursor:pointer}
+#st .sat-check input[type=checkbox]{width:15px;height:15px;accent-color:var(--st)}
+#st .sat-proof{border-block:1px solid var(--edge);padding:8px 0;margin-block:8px}
+#st .sat-proof summary{cursor:pointer;line-height:26px;font-size:13px;color:var(--st)}
+#st .sat-proof textarea{margin-top:7px;min-height:60px}
+#st .sat-change{grid-column:2;overflow-wrap:anywhere;color:#b9c9d4;user-select:text}
+#st .sat-change.swarn{color:#ffd39e}
+#st #proofResult{color:var(--smute);line-height:1.55}
+#st #proofResult:empty{display:none}
+#st #sfxAudio{display:block;width:100%;height:36px;position:sticky;top:0;background:#1c1f25;z-index:1}
+#st .sat-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+#stBin>.sat-row{flex-wrap:wrap}
+#stDialog .sline button{transition:background .15s,color .15s}
+#stDialog .sline button:hover{background:#343e47;color:#fff}
+#stDialog button:focus-visible,#stDialog summary:focus-visible{outline:2px solid var(--st);outline-offset:2px}
+#st #gapList .srow{flex-wrap:wrap}
+#stDialog #stMCP{font:12px/1.5 ui-monospace,monospace}
+#stDialog textarea#vocabBody{font-size:14px;line-height:1.75}
+#stDialog .sfoot{flex-wrap:wrap}
+#stDialog .sfoot #stError{min-width:0;overflow-wrap:anywhere;flex:1 1 120px}
+#openAgent{min-width:48px;font-weight:600;letter-spacing:0}
+body.editing #openAgent{display:none}
+@media(prefers-reduced-motion:reduce){#stDialog .sline button{transition:none}}

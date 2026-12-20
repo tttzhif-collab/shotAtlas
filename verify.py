@@ -1,0 +1,81 @@
+"""Run with runtime/py/bin/python3 verify.py. Uses disposable copies only."""
+import os,tempfile,sys,pathlib,shutil,unittest,json,time
+from pathlib import Path
+temp=tempfile.TemporaryDirectory(prefix='atlas-integration-')
+folder=Path(temp.name).resolve()
+os.environ['SHOTATLAS_DATA']=str(folder/'catalogue')
+from ops import *
+def setup():
+    init()
+    ref=next(f for f in (ROOT/'data/media').glob('*/base.json') if (f.parent/'visual.json').exists() and json.loads(f.read_text())['status']=='clean')
+    src=folder/'source';src.mkdir()
+    p=src/'one.mp4'
+    shutil.copyfile(ref.parent/'proxy.mp4',p)
+    s=ingest(p,'2026-04-12')
+    shutil.copytree(ref.parent,local(s))
+    publish(s,json.loads(ref.read_text()),json.loads((ref.parent/'visual.json').read_text()))
+    return p,s
+class Gate(unittest.TestCase):
+    def test_policy(self):
+        p,s=setup();sig=sha256(p);idx=Search();c=idx.cs[0];ident=c['id']
+        item={'id':ident,'start':c['start'],'end':min(c['start']+.75,c['end'])}
+        check=lambda: Search().validate([item])
+        self.assertEqual(check()[0]['sha'],s)
+        self.assertNotIn('屏幕',parse('滴水后不亮屏',DEFAULT)[1])
+        custom=dispatch('annotate',dict(sha=s,start=.05,end=1.2,action='手动标注实拍',place='测试',tags=['试片']))
+        self.assertEqual(Search().validate([{'id':custom['id']}])[0]['start'],.05)
+        self.assertTrue(Search().search(reviewQueue='edited')['total'])
+        self.assertEqual(Search().search(minDuration=999999)['total'],0)
+        locked=Search().match('测试动作。测试动作。',locked=[dict(**item,index=1,line='测试动作')])
+        self.assertFalse(locked['rows'][0]['locked'])
+        self.assertTrue(locked['rows'][1]['locked'])
+        dispatch('undo',dict(id=custom['batch']))
+        self.assertNotIn(custom['id'],Search().by)
+        with self.assertRaises(ValueError):idx.validate([{**item,'end':9999}])
+        r=folder/'copies';r.mkdir()
+        dup=r/'two.mp4';shutil.copyfile(p,dup)
+        ingest(dup);self.assertEqual(len(origins()),1);self.assertEqual(len(origins()[s]['copies']),2)
+        for status in ['uncertain','finished','subtitle','pending','failed','processing']:
+            put('update originals set status=? where sha=?',(status,s))
+            self.assertFalse(Search().cs)
+            self.assertFalse(Search().match('户外')['rows'][0]['clip'])
+            with self.assertRaises(ValueError):check()
+            with self.assertRaises(ValueError):dispatch('export',{'items':[item],'format':'json'})
+        put("update originals set status='clean' where sha=?",(s,))
+        review(s,'uncertain','测试');self.assertFalse(Search().cs)
+        review(s,'clean','核过全片')
+        self.assertEqual(len(check()),1)
+        product(name='测试产品',notes='可撤回')
+        cid=correct([ident],{'action':'测试动作','sku':'测试产品','favorite':True},preview=False)['batch']
+        self.assertEqual(Search().search(q='测试产品')['total'],1)
+        dispatch('undo',{'id':cid});self.assertFalse(Search().search(q='测试产品')['total'])
+        a=dispatch('saveProject',{'name':'试片','data':{'clip':ident}})
+        self.assertEqual(dispatch('project',a)['data']['clip'],ident)
+        for fmt in ('json','csv','mp4'):
+            out=dispatch('export',dict(format=fmt,items=[item],project='试片',name='试片'))
+            self.assertTrue(Path(out['path']).stat().st_size>500)
+            if fmt=='mp4':
+                self.assertTrue(engine.probe(out['path'])['duration']>.2)
+                self.assertTrue(one('select sha from renders where sha=?',(sha256(out['path']),)))
+        self.assertEqual(Search().by[ident]['useCount'],1)
+        self.assertFalse(any(x['id']==ident for x in Search().search(avoidDays=7)['clips']))
+        self.assertEqual(len(dispatch('usage',{'id':ident})['items']),1)
+        self.assertEqual(sha256(p),sig)
+        p.rename(p.with_suffix('.moved'));self.assertEqual(check()[0]['path'],str(dup))
+        dup.write_bytes(b'file changed')
+        with self.assertRaises(ValueError):check()
+        self.assertFalse(Search().cs)
+        p.with_suffix('.moved').rename(p);ingest(p)
+        self.assertTrue(check())
+        old=dispatch('correct',dict(ids=[ident],patch={'exclude':True},preview=False))
+        with self.assertRaises(ValueError):check()
+        with self.assertRaises(ValueError):dispatch('annotate',dict(sha=s,start=item['start'],end=item['end'],action='重叠'))
+        dispatch('undo',dict(id=old['batch']))
+        self.assertTrue(check())
+        pref('paused','1');saved=backup()
+        put('delete from projects')
+        restore(Path(saved).name);self.assertEqual(dispatch('project',a)['name'],'试片')
+        self.assertFalse(Search().cs)
+        self.assertEqual(sha256(p),sig)
+        print('PASS 6 isolated states, old manifests, duplicates, compound search, edits, projects, MP4/CSV/JSON, use, missing, relink, backup and restore.')
+if __name__=='__main__':unittest.main()
